@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veloria Consulting – Erst Klarheit. Dann Tempo.</title>
+<meta name="description" content="Veloria Consulting begleitet Unternehmen bei Strategie, Organisation und Veränderung – von der klaren Entscheidung bis zur Umsetzung.">
+<meta property="og:title" content="Veloria Consulting – Erst Klarheit. Dann Tempo.">
+<meta property="og:description" content="Beratung für Strategie, Organisation und Veränderung.">
+<meta property="og:url" content="https://veloriaconsulting.eu/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --porzellan: #F3F2F6;
+    --tinte: #1E1828;
+    --violett: #3F2A6B;
+    --violett-tief: #2A1C49;
+    --flieder: #C9BEE0;
+    --linie: #D9D5E3;
+    --grau: #615B6E;
+    --display: "Bodoni Moda", "Didot", Georgia, serif;
+    --text: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --breite: 74rem;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--porzellan); color: var(--tinte); font: 400 1.0625rem/1.65 var(--text); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { margin: 0; font-weight: 600; }
+  h1, h2 { font-family: var(--display); letter-spacing: -0.015em; }
+  p { margin: 0 0 1em; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--violett); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: var(--breite); margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.75rem); }
+
+  /* Leere Kontaktangaben (werden später nachgetragen) unsichtbar halten */
+  [data-zentrale]:empty { display: none; }
+  .angabe:not(:has([data-zentrale]:not(:empty))) { display: none; }
+
+  /* Kopf */
+  .kopf .wrap { display: flex; align-items: center; justify-content: space-between; height: 5.5rem; }
+  .marke { font: 600 1.35rem var(--display); text-decoration: none; letter-spacing: -0.01em; }
+  .kopf nav { display: flex; gap: 2rem; font-weight: 500; font-size: .98rem; }
+  .kopf nav a { text-decoration: none; color: var(--grau); }
+  .kopf nav a:hover { color: var(--violett); }
+
+  /* Hero */
+  .hero { padding: clamp(3rem, 9vw, 7rem) 0 clamp(4rem, 8vw, 6.5rem); }
+  .hero h1 { font-size: clamp(3.2rem, 10.5vw, 9.4rem); line-height: .92; color: var(--violett-tief); max-width: 12ch; }
+  .hero-unten { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem; align-items: end; margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--grau); max-width: 34rem; margin: 0; }
+  .knopf { display: inline-block; font-weight: 600; text-decoration: none; background: var(--violett); color: var(--porzellan); padding: 1rem 1.7rem; border-radius: 999px; transition: background-color .2s; }
+  .knopf:hover { background: var(--violett-tief); }
+  .hero-aktion { justify-self: end; }
+
+  /* Zeitleiste: einziges bewegtes Element */
+  .strecke { margin-top: clamp(3rem, 6vw, 4.5rem); }
+  .strecke ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); position: relative; border-top: 1px solid var(--linie); }
+  .strecke ol::before { content: ""; position: absolute; top: -2px; left: 0; height: 3px; width: 100%; background: var(--violett); transform-origin: left; transform: scaleX(0); animation: tempo 2.2s cubic-bezier(.7,0,.2,1) .4s forwards; }
+  .strecke li { padding-top: 1.1rem; font-weight: 500; color: var(--grau); }
+  .strecke li span { display: block; font: 600 1.15rem var(--text); color: var(--tinte); }
+  @keyframes tempo { to { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) { .strecke ol::before { animation: none; transform: scaleX(1); } }
+
+  /* Abschnitte */
+  section.block { padding: clamp(4.5rem, 9vw, 7.5rem) 0; border-top: 1px solid var(--linie); }
+  .kopfzeile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 3rem; margin-bottom: 3.5rem; }
+  .kopfzeile h2 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1; color: var(--violett-tief); }
+  .kopfzeile p { color: var(--grau); max-width: 36rem; margin: 0; align-self: end; }
+
+  .leistungen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .leistung { padding: 0 2rem 0 0; }
+  .leistung + .leistung { padding-left: 2rem; border-left: 1px solid var(--linie); }
+  .leistung h3 { font-size: 1.3rem; margin-bottom: .8rem; color: var(--tinte); }
+  .leistung p { color: var(--grau); }
+  .leistung ul { margin: 1.25rem 0 0; padding: 0; list-style: none; }
+  .leistung li { padding: .55rem 0; border-top: 1px solid var(--linie); font-weight: 500; font-size: .98rem; }
+
+  .schritte { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .schritte li { counter-increment: s; display: grid; grid-template-columns: 6rem minmax(0, 1fr) minmax(0, 1.4fr); gap: 2rem; padding: 2rem 0; border-top: 1px solid var(--linie); align-items: baseline; }
+  .schritte li:last-child { border-bottom: 1px solid var(--linie); }
+  .schritte li::before { content: counter(s); font: 500 2.6rem/1 var(--display); color: var(--flieder); }
+  .schritte h3 { font-size: 1.3rem; }
+  .schritte p { margin: 0; color: var(--grau); }
+
+  .prinzipien { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 4rem; }
+  .prinzip h3 { font-family: var(--display); font-size: 1.7rem; font-weight: 500; color: var(--violett); margin-bottom: .6rem; }
+  .prinzip p { color: var(--grau); max-width: 30rem; margin: 0; }
+
+  /* Kontakt */
+  .kontakt { background: var(--violett-tief); color: var(--porzellan); padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
+  .kontakt h2 { font-size: clamp(2.4rem, 5.5vw, 4.4rem); line-height: 1; max-width: 14ch; }
+  .kontakt-raster { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem; align-items: end; }
+  .kontakt .lead { color: var(--flieder); margin-top: 1.5rem; }
+  .angaben { margin: 0; display: grid; gap: 1.4rem; }
+  .angabe dt { font-size: .9rem; color: var(--flieder); margin-bottom: .2rem; }
+  .angabe dd { margin: 0; font-size: 1.25rem; font-weight: 500; }
+  .angabe a { text-decoration: none; border-bottom: 1px solid rgba(201,190,224,.5); }
+  .angabe a:hover { border-color: var(--porzellan); }
+  .zeile + .zeile::before { content: ", "; }
+  .zeile:empty + .zeile::before { content: ""; }
+
+  footer { background: var(--violett-tief); color: var(--flieder); border-top: 1px solid rgba(201,190,224,.18); font-size: .92rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 1.6rem; padding-bottom: 1.6rem; }
+  footer a { color: var(--porzellan); }
+
+  @media (max-width: 860px) {
+    .kopf nav a:not(:last-child) { display: none; }
+    .hero-unten, .kopfzeile, .kontakt-raster { grid-template-columns: 1fr; gap: 1.5rem; }
+    .hero-aktion { justify-self: start; }
+    .leistungen, .prinzipien { grid-template-columns: 1fr; gap: 2.5rem; }
+    .leistung, .leistung + .leistung { padding: 0; border-left: 0; }
+    .schritte li { grid-template-columns: 3rem minmax(0, 1fr); gap: .5rem 1rem; }
+    .schritte li p { grid-column: 2; }
+    .strecke li { font-size: .9rem; }
+    .strecke li span { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="wrap">
+    <a class="marke" href="#">Veloria Consulting</a>
+    <nav aria-label="Hauptnavigation">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#vorgehen">Vorgehen</a>
+      <a href="#arbeitsweise">Arbeitsweise</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-titel">
+    <div class="wrap">
+      <h1 id="hero-titel">Erst Klarheit. Dann Tempo.</h1>
+      <div class="hero-unten">
+        <p class="lead">Wir helfen Unternehmen, die richtige Richtung zu finden und sie dann konsequent umzusetzen – mit klaren Entscheidungen statt endloser Abstimmungsrunden.</p>
+        <a class="knopf hero-aktion" href="#kontakt">Gespräch vereinbaren</a>
+      </div>
+      <div class="strecke" aria-label="Unser Weg in drei Etappen">
+        <ol>
+          <li><span>Analyse</span>Wo stehen Sie wirklich?</li>
+          <li><span>Entscheidung</span>Was hat jetzt Vorrang?</li>
+          <li><span>Umsetzung</span>Wie kommt es in den Alltag?</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="leistungen" class="block" aria-labelledby="leistungen-titel">
+    <div class="wrap">
+      <div class="kopfzeile">
+        <h2 id="leistungen-titel">Wobei wir unterstützen</h2>
+        <p>Drei Felder, die eng zusammenhängen. Wir steigen dort ein, wo es bei Ihnen gerade hakt – und behalten das Ganze im Blick.</p>
+      </div>
+      <div class="leistungen">
+        <article class="leistung">
+          <h3>Strategie</h3>
+          <p>Wir schärfen, wofür Ihr Unternehmen stehen soll und welche Ziele wirklich zählen.</p>
+          <ul>
+            <li>Standortbestimmung</li>
+            <li>Ziele und Prioritäten</li>
+            <li>Roadmap für die nächsten Schritte</li>
+          </ul>
+        </article>
+        <article class="leistung">
+          <h3>Organisation</h3>
+          <p>Wir sorgen dafür, dass Strukturen, Rollen und Abläufe zur Strategie passen.</p>
+          <ul>
+            <li>Rollen und Verantwortlichkeiten</li>
+            <li>Abläufe und Schnittstellen</li>
+            <li>Entscheidungswege</li>
+          </ul>
+        </article>
+        <article class="leistung">
+          <h3>Veränderung begleiten</h3>
+          <p>Wir begleiten Teams und Führungskräfte, bis das Neue im Alltag angekommen ist.</p>
+          <ul>
+            <li>Workshops und Moderation</li>
+            <li>Begleitung von Führungskräften</li>
+            <li>Kommunikation im Wandel</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="vorgehen" class="block" aria-labelledby="vorgehen-titel">
+    <div class="wrap">
+      <div class="kopfzeile">
+        <h2 id="vorgehen-titel">So arbeiten wir zusammen</h2>
+        <p>Jedes Projekt ist anders, der Ablauf bleibt übersichtlich. Sie wissen jederzeit, wo wir stehen und was als Nächstes kommt.</p>
+      </div>
+      <ol class="schritte">
+        <li><h3>Kennenlernen</h3><p>Im ersten Gespräch klären wir Ihre Ausgangslage und ob wir die Richtigen dafür sind.</p></li>
+        <li><h3>Bestandsaufnahme</h3><p>Wir sprechen mit den Beteiligten, sichten Unterlagen und machen sichtbar, wo es wirklich klemmt.</p></li>
+        <li><h3>Richtung festlegen</h3><p>Gemeinsam treffen wir die wichtigen Entscheidungen und halten sie in einem klaren Plan fest.</p></li>
+        <li><h3>Umsetzen und verankern</h3><p>Wir begleiten die Umsetzung so lange, bis Ihr Team ohne uns weitermachen kann.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="arbeitsweise" class="block" aria-labelledby="arbeitsweise-titel">
+    <div class="wrap">
+      <div class="kopfzeile">
+        <h2 id="arbeitsweise-titel">Worauf Sie sich verlassen können</h2>
+        <p>Gute Beratung erkennt man nicht an der Zahl der Folien, sondern daran, was danach im Unternehmen anders läuft.</p>
+      </div>
+      <div class="prinzipien">
+        <div class="prinzip"><h3>Klare Worte</h3><p>Wir sagen, was wir sehen – auch wenn es unbequem ist. Verständlich und ohne Fachjargon.</p></div>
+        <div class="prinzip"><h3>Feste Ansprechpartner</h3><p>Sie arbeiten von Anfang bis Ende mit denselben Menschen, nicht mit wechselnden Teams.</p></div>
+        <div class="prinzip"><h3>Ergebnisse vor Konzepten</h3><p>Jeder Schritt muss im Alltag spürbar werden. Was nicht umsetzbar ist, empfehlen wir nicht.</p></div>
+        <div class="prinzip"><h3>Hilfe zur Selbsthilfe</h3><p>Unser Ziel ist, dass Sie uns nicht dauerhaft brauchen. Wissen bleibt in Ihrem Unternehmen.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="kontakt" aria-labelledby="kontakt-titel">
+    <div class="wrap kontakt-raster">
+      <div>
+        <h2 id="kontakt-titel">Lassen Sie uns sprechen.</h2>
+        <p class="lead">Schreiben Sie uns kurz, worum es geht. Wir melden uns innerhalb eines Werktags und schlagen einen Termin vor.</p>
+      </div>
+      <dl class="angaben">
+        <div class="angabe">
+          <dt>Ansprechpartner</dt>
+          <dd><span data-zentrale="ansprechpartner"></span></dd>
+        </div>
+        <div class="angabe">
+          <dt>E-Mail</dt>
+          <dd><a data-zentrale="email" href="mailto:info@veloriaconsulting.eu">info@veloriaconsulting.eu</a></dd>
+        </div>
+        <div class="angabe">
+          <dt>Adresse</dt>
+          <dd><span data-zentrale="adresse"></span></dd>
+        </div>
+        <div class="angabe">
+          <dt>Ort</dt>
+          <dd><span class="zeile" data-zentrale="stadt"></span><span class="zeile" data-zentrale="land"></span></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span data-zentrale="firma">Veloria Consulting</span></span>
+    <a href="impressum.html">Impressum</a>
+  </div>
+</footer>
+
+</body>
+</html>
